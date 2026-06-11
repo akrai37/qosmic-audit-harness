@@ -1,0 +1,97 @@
+# rubric.yaml — the subjective scoring rubric for Layer 2 (the LLM judge).
+#
+# This is the artifact that GROWS over time. Every time a human disagrees with the
+# judge, or the eval misses something a human would catch, a dimension or an anchor
+# gets added/refined here — and the judge improves without code changes. See
+# EVAL_LOOP.md. Layer 1 measures what's verifiable; this measures what's tasteful.
+#
+# Each dimension is scored 1-5 against explicit anchors so the judge is calibrated,
+# not vibes. The calibration target is target_report.md, which should score ~5 on
+# most dimensions (see calibration: block at the bottom).
+
+version: 3
+
+dimensions:
+  - key: thesis_quality
+    weight: 2.0
+    question: >-
+      Is there a single, sharp, store-level thesis that the experiments ladder to —
+      a spine — rather than 10 disconnected generic ideas?
+    anchors:
+      5: "One crisp thesis names the asset + the constraint; every experiment serves it, ordered by leverage."
+      3: "A theme is present but loose; some experiments are off-spine."
+      1: "No thesis; a grab-bag of generic CRO tips that could apply to any store."
+
+  - key: hypothesis_sharpness
+    weight: 1.5
+    question: >-
+      Are hypotheses specific causal claims grounded in what the artifact actually
+      shows, naming the mechanism — not generic 'improve UX' filler?
+    anchors:
+      5: "Each hypothesis cites a concrete observed condition and a named causal mechanism."
+      3: "Plausible but generic; weak tie to the specific store's evidence."
+      1: "Vague assertions that restate the change as its own justification."
+
+  - key: decision_rule_falsifiability
+    weight: 1.5
+    question: >-
+      Does each experiment have a falsifiable decision rule with a single primary KPI
+      and a guardrail metric (ship if X improves WITHOUT hurting Y)?
+    anchors:
+      5: "Every rule is falsifiable, single-KPI, with an explicit guardrail."
+      3: "Most have a KPI but guardrails are missing or fuzzy."
+      1: "Vague 'see if it works' rules; no measurable bar."
+
+  - key: evidence_specificity
+    weight: 1.5
+    question: >-
+      Do experiments reference specific, real things on the page (a named PDP, a
+      visible proof element, an actual 404) rather than imagined generalities?
+    anchors:
+      5: "Specific surfaces and on-page elements named throughout; nothing speculative."
+      3: "Mix of specific and hand-wavy references."
+      1: "Speculative; describes a generic store, not this one."
+
+  - key: pillar_fit_and_diversity
+    weight: 1.0
+    question: >-
+      Is each experiment correctly assigned to its pillar, and is the set genuinely
+      diverse (real AOV/Retention/Acquisition plays, not Conversion in disguise)?
+    anchors:
+      5: "Every pillar label is correct and the 5 pillars are substantively different plays."
+      3: "Labels mostly right but a couple are stretched to fake diversity."
+      1: "Mislabeled; effectively all-Conversion wearing other hats."
+
+  - key: exec_summary_altitude
+    weight: 1.0
+    question: >-
+      Is the executive summary a high-level revenue-leak insight (the read a founder
+      wants) rather than a feature list or a restatement of the experiments?
+    anchors:
+      5: "Three tight paragraphs of genuine diagnosis at the right altitude."
+      3: "Readable but partly a list; some altitude lost."
+      1: "Bulleted features or a dry restatement; no insight."
+
+  - key: actionability
+    weight: 1.0
+    question: "Is each primary change concrete enough for a team to build without guessing?"
+    anchors:
+      5: "Every change is buildable as written; control→variant is unambiguous."
+      3: "Some changes need interpretation before a team could start."
+      1: "Aspirational; no one could implement these as written."
+
+  - key: journey_shape_fit
+    weight: 1.0
+    question: >-
+      Do the experiments fit the store's actual journey shape (transacting vs.
+      retailer-routed)? E.g. no 'add to cart' plays on a store with no checkout.
+    anchors:
+      5: "Every experiment fits the store's real buying model."
+      3: "Mostly fits; one or two assume the wrong model."
+      1: "Recommends a buying flow the store doesn't have."
+
+# What 'good' looks like — the judge is shown this target to stay calibrated. The
+# anchor report should land here; large deviation flags judge drift (logged by Layer 2).
+calibration:
+  reference_report: target_report.md
+  expected_min_score: 4.2   # out of 5, weighted; anchor should clear this

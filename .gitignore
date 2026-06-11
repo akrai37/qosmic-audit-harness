@@ -1,0 +1,12 @@
+# secrets — never commit
+.env
+
+# python junk
+__pycache__/
+*.pyc
+
+# throwaway demo file
+sample_output/_demo_*.md
+
+# NOTE: artifacts/ is intentionally NOT ignored — the audits cite
+# artifacts/<store>/screenshots/*.png as evidence, so they must ship.

@@ -1,0 +1,8 @@
+# Qosmic audit harness + eval — Python deps
+playwright>=1.40        # crawl phase: drives system Chrome (channel="chrome")
+beautifulsoup4>=4.12    # nav/sitemap parsing, DOM checks in Layer 1
+requests>=2.31          # Layer 1 tech-check re-verification + competitor search
+pyyaml>=6.0             # rubric.yaml
+anthropic>=0.39         # Layer 2 judge (needs ANTHROPIC_API_KEY at runtime)
+
+# After install:  playwright install chromium   (or rely on installed system Chrome)
